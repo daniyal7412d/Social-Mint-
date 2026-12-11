@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SocialMint Studio</title>
+  <link rel="stylesheet" href="/dashboard/style.css">
+  <script defer src="/dashboard/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/dashboard"><span class="mark" aria-hidden="true">▶</span><span>SocialMint <small>Studio</small></span></a>
+    <nav aria-label="Studio"><a href="#discovery">Discover</a><a href="#transfers">Transfers</a><a href="#shorts">Shorts brief</a></nav>
+    <div class="top-actions"><span id="connection" class="health" role="status">Connecting</span><a href="http://localhost:5678/home/workflows">Open n8n ↗</a></div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><h1>Video workspace</h1><p>Find your next clip and follow it from download to Google Drive.</p></div>
+      <button id="search" class="primary" type="button">Run Arabic discovery</button>
+    </section>
+    <div class="stats" aria-label="Recent activity">
+      <div class="stat"><span>Kids</span><strong id="kids-count">0</strong><small>Recent search results</small></div>
+      <div class="stat"><span>Approved matches</span><strong id="approved-count">0</strong><small id="catalog-status">Checking sources</small></div>
+      <div class="stat"><span>Football</span><strong id="football-count">0</strong><small>Recent search results</small></div>
+      <div class="stat teal"><span>Drive uploads</span><strong id="drive-count">0</strong><small>Including test uploads</small></div>
+    </div>
+    <section id="transfers" class="panel activity" aria-labelledby="progress-title">
+      <div class="panel-title"><div><h2 id="progress-title">Transfers</h2><p>Download, MP4 compression, SocialMint branding and Drive verification.</p></div><button id="refresh" class="secondary" type="button">Refresh</button></div>
+      <ul class="job-list" id="jobs"></ul>
+      <details id="test-history" hidden>
+        <summary>Test videos (<span id="test-count">0</span>)</summary>
+        <ul class="job-list" id="test-jobs"></ul>
+      </details>
+    </section>
+    <div class="layout">
+      <section id="discovery" class="panel discoveries">
+        <div class="panel-title"><h2>Discover videos</h2><span id="result-count"></span></div>
+        <form id="youtube-form" action="https://www.youtube.com/results" method="get" target="_blank" rel="noopener noreferrer">
+          <label for="youtube-query">Search any topic on YouTube</label>
+          <div class="search-line"><input id="youtube-query" name="search_query" required maxlength="150" placeholder="e.g. Football skills for beginners"><button type="submit" class="secondary">Search ↗</button></div>
+        </form>
+        <div id="filters" class="filters" aria-label="Discovery category">
+          <button type="button" data-category="Kids" aria-pressed="true">Kids</button>
+          <button type="button" data-category="Football" aria-pressed="false">Football</button>
+          <button type="button" data-category="TikTok" aria-pressed="false">TikTok links</button>
+        </div>
+        <p id="search-status" class="feedback" role="status"></p>
+        <ul id="results" class="results"></ul>
+        <form id="tiktok-form" hidden>
+          <h3>Save a TikTok link</h3>
+          <div class="pair"><label>Video link<input type="url" name="url" required></label><label>Category<select name="category"><option>Kids</option><option>Football</option></select></label></div>
+          <button type="submit" class="secondary">Save link</button>
+        </form>
+      </section>
+      <div class="creation">
+        <details class="panel intake-panel">
+          <summary>Add authorized source manually</summary>
+          <form id="intake">
+            <label>Import method<select name="intake"><option value="file">Upload a video file</option><option value="youtube">Download a YouTube video</option><option value="link">Creator-provided MP4 link</option></select></label>
+            <label id="file-field" class="drop">Select video file<input name="video" type="file" accept=".mp4,.mov,.m4v,.mkv,.webm"></label>
+            <label id="link-field" hidden>Direct HTTPS MP4 link<input name="media_url" type="url" placeholder="https://approved-host/video.mp4"></label>
+            <div class="pair">
+              <label>Category<select name="category"><option>Kids</option><option>Football</option></select></label>
+              <label>Source<select name="platform"><option value="local">Local or creator file</option><option value="youtube">YouTube</option><option value="tiktok">TikTok</option></select></label>
+            </div>
+            <label>Original source link <input name="source" placeholder="YouTube or TikTok page URL"></label>
+            <label>Video title <input name="title" maxlength="160" placeholder="Optional for a local file"></label>
+            <label>Permission<select name="rights"><option value="owner">My own video</option><option value="explicit_permission">Creator gave explicit permission</option></select></label>
+            <label>Permission note<textarea name="permission_notes" rows="2" required maxlength="1000" placeholder="Example: I recorded this video."></textarea></label>
+            <details>
+              <summary>Optional authorized watermark area</summary>
+              <label>Source pixels · x, y, width, height<input name="watermark_area" placeholder="20, 30, 120, 45"></label>
+              <label class="check"><input name="watermark_permission" type="checkbox"> I have permission to remove this watermark.</label>
+            </details>
+            <label class="check"><input name="permission_confirmed" type="checkbox" required> I confirm I may use this video.</label>
+            <button class="primary full" type="submit">Send to agent</button>
+            <p id="intake-status" class="feedback" role="status"></p>
+          </form>
+        </details>
+        <section id="shorts" class="panel shorts" aria-labelledby="shorts-title">
+        <div class="panel-title"><div><h2 id="shorts-title">Shorts brief</h2><p>Plan a vertical clip and export a cover image for YouTube Shorts, TikTok or Reels.</p></div></div>
+        <div class="brief-layout">
+          <form id="brief">
+            <div class="pair">
+              <label>Creator or brand<input name="brand" required maxlength="28" value="SocialMint"></label>
+              <label>Platform<select name="platform"><option>YouTube Shorts</option><option>TikTok</option><option>Instagram Reels</option></select></label>
+            </div>
+            <label>Post title<input name="title" required maxlength="64" value="How I turn one video idea into a Short"></label>
+            <label>Opening question<input name="hook" required maxlength="95" value="What would you make if you had just 30 seconds?"></label>
+            <label>Caption or shot list<textarea name="caption" rows="3" maxlength="500">Show your topic in the first three seconds. Show one part of your editing process, then reveal the finished clip.</textarea></label>
+            <div class="brief-actions"><button class="primary" type="submit">Export cover PNG</button><button class="secondary" id="copy-brief" type="button">Copy brief</button></div>
+            <p id="brief-status" class="feedback" role="status"></p>
+            <p class="reference">Tutorial by YouTube Creators · <a href="https://www.youtube.com/watch?v=qlzSMFWs0xQ" target="_blank" rel="noopener noreferrer">Get Started on YouTube</a></p>
+          </form>
+          <canvas id="cover" width="1080" height="1920" aria-label="Vertical cover preview"></canvas>
+        </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

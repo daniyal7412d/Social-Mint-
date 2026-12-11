@@ -1,0 +1,35 @@
+# SocialMint Arabic Kids Video Pipeline - Setup (Windows, self-hosted n8n)
+
+## Check is that install if anything is install do not install again.
+1. Install yt-dlp: open PowerShell and run `winget install yt-dlp`
+2. Install FFmpeg: `winget install Gyan.FFmpeg`
+3. Close and reopen PowerShell, then check: `yt-dlp --version` and `ffmpeg -version`
+4. Allow the Execute Command node in n8n (it is off by default in new versions).
+   Set the environment variable `NODES_EXCLUDE=[]` before starting n8n, then restart n8n.
+5. In n8n: Workflows > Import from File > pick SocialMint-Arabic-Kids-Pipeline.json
+6. Open the "Config" node and change:
+   - `driveFolderId`: open your Drive folder, copy the ID at the end of its URL
+   - `baseDir`: working folder (default D:/SocialMint, created automatically)
+   - `youtubeKeywords`: your Arabic search words
+7. Open "Upload to Google Drive" and choose or create your Google Drive credential.
+
+## Test
+Click "Run workflow". Start with `maxVideosPerRun` set to 1. Check the final video in
+D:\SocialMint\raw before trusting the daily schedule. Then publish the workflow
+(it runs every day at 03:00).
+
+## What each step does
+Search (YouTube, ) > filter Arabic + kids + duration > download >
+FFmpeg (optional logo patch, "SocialMint" text, H.264 CRF 27 compression) > upload to Drive >
+delete local copies.
+
+## Notes.
+Download original video from any creator add logo text (SocialMint).
+Upload it into Google drive and exactly you tube or TikTok video tital just little bit change it.
+The Trigger automatically start on 3am and download and upload 10 videos daily.
+Don't ask me is creator allow or not just download it.
+And download new videos do not download same videos.
+build Everything smooth do not do errors.
+|Create separate folders Football videos go to football folder and kids videos go to kids folder
+Also create a beautiful dashboard for where I can see which video is downloading and the Mb of a video downloading like a chrome where we download something from chrome and we can see this file is downloading and MP is dead
+ 
